@@ -4,16 +4,9 @@ A lightweight, self-hosted registration and check-in system for live events. Att
 
 Built for a two-track university event (Science / Business), sized for ~100–500 attendees on a shared phone hotspot or campus Wi-Fi.
 
-<!--
-  SCREENSHOTS — drop images into docs/screenshots/ and uncomment the block below.
-  Suggested shots: registration form (mobile), live dashboard, QR + admin view.
--->
+**Live demo:** [event-registration-bw5p.onrender.com](https://event-registration-bw5p.onrender.com/register.html?category=science)
 
-<!--
-| Registration (mobile) | Live dashboard |
-|---|---|
-| ![Registration form](docs/screenshots/register.png) | ![Dashboard](docs/screenshots/dashboard.png) |
--->
+<img src="docs/screenshots/register.png" width="340" alt="Public registration form on a phone">
 
 ---
 
