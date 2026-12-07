@@ -1,74 +1,27 @@
-// Admin.js v3 - Password protected, with delete functionality
+// Admin.js v4 - Server-authenticated
+//
+// This page is only served to signed-in users, so there is no client-side
+// password check any more: the gate lives in server.js (requireAuthPage) and
+// every request below carries the HttpOnly session cookie.
 
 let config = {};
 let programmesScience = [];
 let programmesBusiness = [];
 let clearCategory = null;
-let correctPassword = 'xmumsr010';
 let records = [];
-
-// =====================
-// PASSWORD
-// =====================
-
-function isAuthenticated() {
-  return sessionStorage.getItem('admin_auth') === 'true';
-}
-
-function setAuthenticated() {
-  sessionStorage.setItem('admin_auth', 'true');
-}
-
-function logout() {
-  sessionStorage.removeItem('admin_auth');
-  location.reload();
-}
-
-async function loadPassword() {
-  try {
-    const res = await fetch('/api/settings');
-    const json = await res.json();
-    
-    if (json.success && json.data && json.data.dashboard_password) {
-      correctPassword = json.data.dashboard_password;
-    }
-  } catch (e) {}
-}
-
-function checkPassword() {
-  const input = document.getElementById('passwordInput');
-  const error = document.getElementById('passwordError');
-  
-  if (input.value === correctPassword) {
-    setAuthenticated();
-    document.getElementById('passwordOverlay').classList.add('hidden');
-    document.getElementById('mainContent').style.display = 'block';
-    loadSettings();
-    loadRecords();
-  } else {
-    input.classList.add('error');
-    error.classList.add('show');
-    input.value = '';
-    setTimeout(function() { input.classList.remove('error'); }, 500);
-  }
-}
 
 // =====================
 // INIT
 // =====================
 
-window.onload = async function() {
-  await loadPassword();
-  
-  if (isAuthenticated()) {
-    document.getElementById('passwordOverlay').classList.add('hidden');
-    document.getElementById('mainContent').style.display = 'block';
-    loadSettings();
-    loadRecords();
-  } else {
-    document.getElementById('passwordInput').focus();
-  }
+window.onload = function() {
+  loadSettings();
+  loadRecords();
 };
+
+function logout() {
+  window.appLogout();
+}
 
 // =====================
 // SETTINGS
@@ -91,8 +44,6 @@ async function loadSettings() {
       programmesBusiness = config.programmes_business || [];
       if (typeof programmesBusiness === 'string') programmesBusiness = JSON.parse(programmesBusiness);
       renderProgrammes('business');
-      
-      document.getElementById('dashboardPassword').value = config.dashboard_password || '';
     }
   } catch (e) { console.error(e); }
 }
@@ -117,23 +68,6 @@ async function saveSetting(key, inputId) {
   });
   
   alert('Saved!');
-}
-
-async function savePassword() {
-  const value = document.getElementById('dashboardPassword').value;
-  if (!value || value.length < 4) { 
-    alert('Password must be at least 4 characters'); 
-    return; 
-  }
-  
-  await fetch('/api/settings', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ key: 'dashboard_password', value: value })
-  });
-  
-  correctPassword = value;
-  alert('Password saved!');
 }
 
 async function addProgramme(category) {

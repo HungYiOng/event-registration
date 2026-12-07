@@ -38,7 +38,7 @@ async function loadSettings() {
   console.log('Loading settings...');
   
   try {
-    const res = await fetch('/api/settings');
+    const res = await fetch('/api/public-config');
     const json = await res.json();
     
     // Debug: Log the full response

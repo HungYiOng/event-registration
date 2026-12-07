@@ -2,6 +2,14 @@
 // Features: Conflict-safe remarks, Long wait alerts, Offline mode
 
 const socket = io();
+
+// The server rejects the handshake when the session is missing or expired.
+socket.on('connect_error', function (err) {
+  if (err && err.message === 'unauthorized') {
+    window.location.href = '/login.html?next=' +
+      encodeURIComponent(location.pathname + location.search);
+  }
+});
 let data = [];
 let config = {};
 let statuses = [];
