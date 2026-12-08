@@ -20,7 +20,7 @@ This system keeps the sign-in flow identical (scan, type name, done) but makes t
 
 **For attendees** — no account needed
 - Mobile-first registration form reachable by scanning a QR code
-- Duplicate and empty-field validation before submission
+- Required-field validation before submission (duplicate phone numbers are not blocked yet)
 
 **For staff** — behind a username and password
 - Live dashboard via WebSocket — new registrations appear without refreshing
