@@ -172,19 +172,18 @@ Deployment on Render works out of the box: the server reads `RENDER_EXTERNAL_URL
 ## Known limitations
 
 - **The Apps Script backend is not in this repo.** The system depends on an external Web App; only the Node/Express side is version-controlled here. That half is where the sheet schema and versioning live.
-- **No automated tests in the repo.** The request queue, conflict detection, CSV escaping and auth flow are the parts that most deserve them. (The auth flow was verified against a stubbed backend before release, but nothing automated ships with the code.)
-- **`dashboard.js` is a single ~1,000-line file.** It has clear internal sections but should be split into modules.
+- **No automated tests in the repo.** The request queue, conflict detection, CSV escaping and auth flow are the parts that would benefit most from them. The auth flow was verified against a stubbed backend before release, but nothing automated ships with the code.
+- **`dashboard.js` is a single ~1,000-line file.** It has clear internal sections; splitting it into modules is a known improvement that is not currently planned.
 - **Single staff account.** There is one shared username/password, no per-user accounts or audit trail.
 - **A leaked credential stays leaked.** Earlier commits in this repo's history contain a deployment URL and a password. Environment variables protect new deployments; the old values must be rotated, not just moved.
 
 ## Roadmap
 
+The planned work is complete. This is a deliberate stopping point, not a project left mid-stream.
+
 - [x] Move secrets to environment variables
 - [x] Server-side authentication with signed sessions
 - [x] Restrict CORS to the deployment origin
-- [ ] Split `dashboard.js` into rendering / API / offline modules
-- [ ] Tests for the request queue, conflict detection, CSV export and auth
-- [ ] Per-user accounts and an audit log
 
 ## License
 
